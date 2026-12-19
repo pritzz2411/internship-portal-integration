@@ -122,4 +122,63 @@ Open this URL in your browser to access the Internship Portal.
 
 The application submission API validates:
 
-- All required
+- All required fields.
+- Applicant name length.
+- Email address format.
+- Phone number format.
+- Selected internship ID.
+- Cover letter length.
+- Existence of the selected internship.
+
+Invalid requests are rejected with appropriate HTTP status codes and error messages.
+
+## Security Measures
+
+- Server-side input validation.
+- Prepared SQL statements to help prevent SQL injection.
+- Parameterized database queries.
+- Validation of selected internship records.
+- Generic error messages for unexpected server errors.
+- Sensitive and local files excluded through `.gitignore`.
+
+## Testing
+
+The project uses the built-in Node.js test runner.
+
+Run automated tests from the backend directory:
+
+```bash
+npm test
+```
+
+### Automated Test Results
+
+| Test Case | Result |
+|---|---|
+| Missing required fields | PASSED |
+| Invalid email address | PASSED |
+| Invalid phone number | PASSED |
+| Short cover letter | PASSED |
+
+**Test Summary:**
+- Total tests: 4
+- Passed: 4
+- Failed: 0
+
+Additional manual testing was performed for frontend and backend integration, form submission, search, and domain filtering.
+
+See `tests/application-tests.md` for the test report.
+
+## Project Status
+
+**Completed – Secure Application Integration**
+
+The frontend and backend have been successfully integrated. Internship listings can be retrieved through the API, and users can submit applications with server-side validation and database storage.
+
+## Repository
+
+[GitHub – Internship Portal Integration](https://github.com/pritzz2411/internship-portal-integration)
+
+---
+
+Developed as part of the EdVyro Full Stack Development Internship.
