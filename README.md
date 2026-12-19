@@ -175,7 +175,24 @@ See `tests/application-tests.md` for the test report.
 
 The frontend and backend have been successfully integrated. Internship listings can be retrieved through the API, and users can submit applications with server-side validation and database storage.
 
-## Repository
+## Task 4 – Production-Ready Capstone
+
+### Project Links
+
+- **Live Application:** https://internship-portal-integration.onrender.com/
+- **GitHub Repository:** https://github.com/pritzz2411/internship-portal-integration
+- **Demo Video:**https://drive.google.com/file/d/1NXozIZJKaq75h58nvSvTbweQZYqfwMJC/view?usp=sharing
+
+### Testing Evidence
+
+- Automated tests: 4 passed, 0 failed.
+- Health endpoint: Passed.
+- Database readiness: Passed.
+- Internship API: 5 records loaded.
+
+### Deployment
+
+Deployed using Render.
 
 [GitHub – Internship Portal Integration](https://github.com/pritzz2411/internship-portal-integration)
 
