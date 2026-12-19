@@ -1,52 +1,77 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internship Board</title>
+
+    <meta name="description" content="Explore internship opportunities, discover your interests and apply for internships.">
+
+    <title>Internship Board | Find Your Opportunity</title>
+
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
+    <!-- Header -->
     <header>
         <h1>Internship Board</h1>
         <p>Find opportunities. Build your future.</p>
     </header>
 
     <main>
+
+        <!-- Search and Filter Section -->
         <section class="search-section">
+
             <h2>Explore Internships</h2>
 
             <input
                 type="text"
                 id="searchInput"
-                placeholder="Search internships..."
+                placeholder="Search internships by title, skills..."
                 aria-label="Search internships"
             >
 
-            <select id="domainFilter" aria-label="Filter by domain">
+            <select
+                id="domainFilter"
+                aria-label="Filter internships by domain"
+            >
                 <option value="all">All Domains</option>
                 <option value="Full Stack Development">Full Stack Development</option>
                 <option value="UI/UX">UI/UX</option>
                 <option value="Data Analytics">Data Analytics</option>
                 <option value="Cyber Security">Cyber Security</option>
             </select>
+
         </section>
 
+        <!-- Internship Listings -->
         <section class="internship-section">
+
             <div id="internshipContainer">
-                <!-- Internship cards will appear here -->
+                <!-- Internship cards are loaded dynamically -->
             </div>
+
         </section>
 
+        <!-- Application Section -->
         <section class="application-section">
-            <h2>Apply for an Internship</h2>
-            <p>Fill in your details to submit your application.</p>
+
+            <h2>Ready to Apply?</h2>
+
+            <p>
+                Take the next step in your career.
+                Fill in your details and submit your application.
+            </p>
 
             <form id="applicationForm">
 
+                <!-- Applicant Name -->
                 <label for="applicantName">Full Name</label>
+
                 <input
                     type="text"
                     id="applicantName"
@@ -56,17 +81,21 @@
                     maxlength="100"
                 >
 
+                <!-- Email -->
                 <label for="applicantEmail">Email Address</label>
+
                 <input
                     type="email"
                     id="applicantEmail"
                     name="applicantEmail"
-                    placeholder="Enter your email"
+                    placeholder="Enter your email address"
                     required
                     maxlength="254"
                 >
 
+                <!-- Phone -->
                 <label for="applicantPhone">Phone Number</label>
+
                 <input
                     type="tel"
                     id="applicantPhone"
@@ -76,7 +105,9 @@
                     maxlength="15"
                 >
 
+                <!-- Internship Selection -->
                 <label for="internshipSelect">Select Internship</label>
+
                 <select
                     id="internshipSelect"
                     name="internshipId"
@@ -85,28 +116,42 @@
                     <option value="">Select an internship</option>
                 </select>
 
-                <label for="coverLetter">Why do you want to apply?</label>
+                <!-- Cover Letter -->
+                <label for="coverLetter">
+                    Why do you want to apply?
+                </label>
+
                 <textarea
                     id="coverLetter"
                     name="coverLetter"
-                    placeholder="Tell us why you are interested..."
+                    placeholder="Tell us about your interests, skills and why you would be a good fit..."
                     rows="5"
                     required
                     maxlength="1000"
                 ></textarea>
 
+                <!-- Submit -->
                 <button type="submit" id="applicationSubmit">
                     Submit Application
                 </button>
 
-                <p id="applicationStatus" role="status" aria-live="polite"></p>
+                <!-- Application Status -->
+                <p
+                    id="applicationStatus"
+                    role="status"
+                    aria-live="polite"
+                ></p>
 
             </form>
+
         </section>
+
     </main>
 
+    <!-- JavaScript -->
     <script src="script.js"></script>
     <script src="data.js"></script>
 
 </body>
+
 </html>
