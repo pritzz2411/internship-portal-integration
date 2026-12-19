@@ -3,29 +3,54 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-const PORT = 3000;
+const db = require("./database/db");
 
-// Middleware
-app.use(express.json());
-
-// Import internship routes
 const internshipRoutes = require("./routes/internshipRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
 
-// Connect API routes
+const { requestId } = require("./middleware/request-id");
+const { createLogger, requestLogger } = require("./middleware/logger");
+const { healthRouter } = require("./health");
+
+const logger = createLogger();
+
+app.disable("x-powered-by");
+
+app.use(requestId());
+app.use(requestLogger(logger));
+app.use(express.json({ limit: "20kb" }));
+
+// Health and readiness checks
+app.use("/api", healthRouter(db));
+
+// API routes
 app.use("/api/internships", internshipRoutes);
 app.use("/api/applications", applicationRoutes);
 
-// Serve frontend files
+// Frontend
 app.use(express.static(path.join(__dirname, "../frontend")));
 
-// Home route fallback
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../frontend/index.html"));
 });
 
-// Start server
+// Central error handler
+app.use((err, req, res, next) => {
+    logger.error("request_error", {
+        request_id: req.id,
+        error: err.message
+    });
+
+    res.status(err.status || 500).json({
+        success: false,
+        message: "Something went wrong. Please try again."
+    });
+});
+
 app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+    logger.info("server_started", {
+        port: PORT
+    });
 });
